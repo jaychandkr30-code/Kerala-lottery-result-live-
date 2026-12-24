@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d35"><title>Independent Result Portal</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="top"><div class="logo">IR<span>•</span></div><div><b>INDEPENDENT RESULT PORTAL</b><small>Results, updates & archives</small></div><button id="loginOpen" class="outline">Admin</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">RESULT CENTRE</div><h1>Published Results</h1><p>Browse the latest published event and competition results.</p></section>
+<section id="admin" class="admin hidden"><div class="section-head"><div><span class="eyebrow">MANAGEMENT</span><h2>Admin dashboard</h2></div><button id="logout" class="light">Sign out</button></div>
+<form id="publish"><label>Event or competition</label><input name="title" maxlength="100" required placeholder="Enter title"><label>Date</label><input name="result_date" type="date" required><label>Result details</label><textarea name="details" rows="4" maxlength="2500" required placeholder="Enter result information"></textarea><button class="primary">Publish result</button><p id="status"></p></form></section>
+<section class="section-head archive-head"><div><span class="eyebrow">ARCHIVE</span><h2>Latest updates</h2></div><span class="live">● Updated list</span></section>
+<div id="results"><p class="empty">Loading results…</p></div>
+<section id="login" class="login hidden"><h2>Administrator sign in</h2><form id="loginForm"><label>Password</label><input name="password" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><p id="loginStatus"></p></form></section>
+</main><footer><b>Independent Result Portal</b><p>Independent information service. Not affiliated with any government department or lottery operator.</p></footer>
+<script src="/app.js"></script></body></html>
