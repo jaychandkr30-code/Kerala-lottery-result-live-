@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s);
+async function api(url,opt={}){const r=await fetch(url,{credentials:"same-origin",...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Request failed");return d}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){try{const rows=await api("/api/results");$("#results").innerHTML=rows.length?rows.map(x=>`<article class="result"><h3>${esc(x.title)}</h3><div class="date">${esc(x.result_date)}</div><div class="details">${esc(x.details)}</div>${document.body.dataset.admin==="1"?`<button class="light del" data-id="${x.id}">Delete</button>`:""}</article>`).join(""):'<div class="empty">No results published yet.</div>';document.querySelectorAll(".del").forEach(b=>b.onclick=async()=>{if(confirm("Delete this result?")){await api("/api/results/"+b.dataset.id,{method:"DELETE"});load()}})}catch(e){$("#results").textContent=e.message}}
+async function state(){const x=await api("/api/me");document.body.dataset.admin=x.admin?"1":"0";$("#admin").classList.toggle("hidden",!x.admin);$("#loginOpen").classList.toggle("hidden",x.admin);load()}
+$("#loginOpen").onclick=()=>$("#login").classList.toggle("hidden");
+$("#loginForm").onsubmit=async e=>{e.preventDefault();try{await api("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:new FormData(e.target).get("password")})});$("#login").classList.add("hidden");e.target.reset();state()}catch(x){$("#loginStatus").textContent=x.message}};
+$("#logout").onclick=async()=>{await api("/api/logout",{method:"POST"});state()};
+$("#publish").onsubmit=async e=>{e.preventDefault();try{await api("/api/results",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});$("#status").textContent="Published successfully.";e.target.reset();load()}catch(x){$("#status").textContent=x.message}};
+state().catch(load);
